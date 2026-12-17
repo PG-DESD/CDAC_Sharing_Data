@@ -3,31 +3,18 @@
 /**
 
   ******************************************************************************
-
   * @file           : main.c
-
   * @brief          : Main program body
-
   ******************************************************************************
-
   * @attention
-
   *
-
   * Copyright (c) 2026 STMicroelectronics.
-
   * All rights reserved.
-
   *
-
   * This software is licensed under terms that can be found in the LICENSE file
-
   * in the root directory of this software component.
-
   * If no LICENSE file comes with this software, it is provided AS-IS.
-
   *
-
   ******************************************************************************
 
   */
@@ -37,8 +24,6 @@
 /* Includes ------------------------------------------------------------------*/
 
 #include "main.h"
-
-
 
 /* Private includes ----------------------------------------------------------*/
 
@@ -62,51 +47,31 @@
 
 /* USER CODE END Includes */
 
-
-
 /* Private typedef -----------------------------------------------------------*/
 
 /* USER CODE BEGIN PTD */
 
-
-
 /* USER CODE END PTD */
-
-
 
 /* Private define ------------------------------------------------------------*/
 
 /* USER CODE BEGIN PD */
 
-
-
 /* USER CODE END PD */
-
-
 
 /* Private macro -------------------------------------------------------------*/
 
 /* USER CODE BEGIN PM */
 
-
-
 /* USER CODE END PM */
-
-
 
 /* Private variables ---------------------------------------------------------*/
 
 UART_HandleTypeDef huart4;
 
-
-
 /* USER CODE BEGIN PV */
 
-
-
 /* USER CODE END PV */
-
-
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -118,11 +83,7 @@ static void MX_UART4_Init(void);
 
 /* USER CODE BEGIN PFP */
 
-
-
 /* USER CODE END PFP */
-
-
 
 /* Private user code ---------------------------------------------------------*/
 
@@ -142,8 +103,6 @@ void LowTaskA( void * argument);
 
 /* USER CODE END 0 */
 
-
-
 /**
 
   * @brief  The application entry point.
@@ -156,47 +115,27 @@ int main(void)
 
 {
 
-
-
   /* USER CODE BEGIN 1 */
-
-
 
   /* USER CODE END 1 */
 
-
-
   /* MCU Configuration--------------------------------------------------------*/
-
-
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
 
   HAL_Init();
 
-
-
   /* USER CODE BEGIN Init */
 
-
-
   /* USER CODE END Init */
-
-
 
   /* Configure the system clock */
 
   SystemClock_Config();
 
-
-
   /* USER CODE BEGIN SysInit */
 
-
-
   /* USER CODE END SysInit */
-
-
 
   /* Initialize all configured peripherals */
 
@@ -210,21 +149,15 @@ int main(void)
 
   HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
 
-
-
   assert_param(xTaskCreate(HighTaskA, "HighTaskA", STACK_SIZE, NULL, tskIDLE_PRIORITY + 2, NULL) == pdPASS);
 
   assert_param(xTaskCreate(HighTaskB, "HighTaskB", STACK_SIZE, NULL, tskIDLE_PRIORITY + 2, NULL) == pdPASS);
 
   assert_param(xTaskCreate(LowTaskA, "LowTaskA", STACK_SIZE, NULL, tskIDLE_PRIORITY + 1, NULL) == pdPASS);
 
-
-
   vTaskStartScheduler();
 
   /* USER CODE END 2 */
-
-
 
   /* Infinite loop */
 
@@ -236,8 +169,6 @@ int main(void)
 
     /* USER CODE END WHILE */
 
-
-
     /* USER CODE BEGIN 3 */
 
   }
@@ -245,8 +176,6 @@ int main(void)
   /* USER CODE END 3 */
 
 }
-
-
 
 /**
 
@@ -264,8 +193,6 @@ void SystemClock_Config(void)
 
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
 
-
-
   /** Configure the main internal regulator output voltage
 
   */
@@ -273,8 +200,6 @@ void SystemClock_Config(void)
   __HAL_RCC_PWR_CLK_ENABLE();
 
   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
-
-
 
   /** Initializes the RCC Oscillators according to the specified parameters
 
@@ -298,8 +223,6 @@ void SystemClock_Config(void)
 
   }
 
-
-
   /** Initializes the CPU, AHB and APB buses clocks
 
   */
@@ -316,8 +239,6 @@ void SystemClock_Config(void)
 
   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
 
-
-
   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
 
   {
@@ -327,8 +248,6 @@ void SystemClock_Config(void)
   }
 
 }
-
-
 
 /**
 
@@ -344,19 +263,11 @@ static void MX_UART4_Init(void)
 
 {
 
-
-
   /* USER CODE BEGIN UART4_Init 0 */
-
-
 
   /* USER CODE END UART4_Init 0 */
 
-
-
   /* USER CODE BEGIN UART4_Init 1 */
-
-
 
   /* USER CODE END UART4_Init 1 */
 
@@ -386,15 +297,9 @@ static void MX_UART4_Init(void)
 
   /* USER CODE BEGIN UART4_Init 2 */
 
-
-
   /* USER CODE END UART4_Init 2 */
 
-
-
 }
-
-
 
 /**
 
@@ -414,11 +319,7 @@ static void MX_GPIO_Init(void)
 
   /* USER CODE BEGIN MX_GPIO_Init_1 */
 
-
-
   /* USER CODE END MX_GPIO_Init_1 */
-
-
 
   /* GPIO Ports Clock Enable */
 
@@ -426,13 +327,9 @@ static void MX_GPIO_Init(void)
 
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
-
-
   /*Configure GPIO pin Output Level */
 
   HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12, GPIO_PIN_RESET);
-
-
 
   /*Configure GPIO pin : PD12 */
 
@@ -446,17 +343,11 @@ static void MX_GPIO_Init(void)
 
   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 
-
-
   /* USER CODE BEGIN MX_GPIO_Init_2 */
-
-
 
   /* USER CODE END MX_GPIO_Init_2 */
 
 }
-
-
 
 /* USER CODE BEGIN 4 */
 
@@ -480,8 +371,6 @@ void HighTaskA( void* argument )
 
 }
 
-
-
 void HighTaskB( void* argument )
 
 {
@@ -502,8 +391,6 @@ void HighTaskB( void* argument )
 
 }
 
-
-
 void LowTaskA( void* argument )
 
 {
@@ -521,8 +408,6 @@ void LowTaskA( void* argument )
 }
 
 /* USER CODE END 4 */
-
-
 
 /**
 
@@ -546,8 +431,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
   /* USER CODE BEGIN Callback 0 */
 
-
-
   /* USER CODE END Callback 0 */
 
   if (htim->Instance == TIM1)
@@ -560,13 +443,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
   /* USER CODE BEGIN Callback 1 */
 
-
-
   /* USER CODE END Callback 1 */
 
 }
-
-
 
 /**
 
@@ -595,8 +474,6 @@ void Error_Handler(void)
   /* USER CODE END Error_Handler_Debug */
 
 }
-
-
 
 #ifdef  USE_FULL_ASSERT
 
@@ -629,4 +506,3 @@ void assert_failed(uint8_t *file, uint32_t line)
 }
 
 #endif /* USE_FULL_ASSERT */
-
